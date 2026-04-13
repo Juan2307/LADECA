@@ -58,13 +58,14 @@ public class ObjectServiceImpl implements ObjectService {
     @Override
     public String saveUsuario(RequestSaveAndUpdateUsuarioDto request) {
 
+        log.info("# ======================================================");
         log.info("[saveUsuario] Inicio - Procesando creación de usuario");
 
         // Validación de datos obligatorios
         if (request.getUsuarioCreacion() == null || request.getUsuarioCreacion().isBlank()) {
 
             log.info("[saveUsuario] Error - UsuarioCreacion es nulo o vacío");
-            throw new ApiException(String.valueOf(HttpStatus.BAD_REQUEST.value()), HttpStatus.BAD_REQUEST, HttpStatus.CREATED.getReasonPhrase());
+            throw new ApiException(String.valueOf(HttpStatus.BAD_REQUEST.value()), HttpStatus.BAD_REQUEST, "El campo usuarioCreacion es obligatorio");
 
         }
 
@@ -85,7 +86,6 @@ public class ObjectServiceImpl implements ObjectService {
         UsuarioEntity saved = usuarioRepository.save(entity);
 
         log.info("[saveUsuario] Usuario creado exitosamente con ID: {}", saved.getUsuarioId());
-        log.info("\s\s\s");
         return String.valueOf(saved.getUsuarioId());
 
     }
@@ -100,13 +100,14 @@ public class ObjectServiceImpl implements ObjectService {
     @Override
     public String updateUsuario(RequestSaveAndUpdateUsuarioDto request) {
 
+        log.info("# ======================================================");
         log.info("[updateUsuario] Inicio - Procesando actualización de usuario");
 
         // Validación de datos obligatorios
         if (request.getUsuarioModificacion() == null || request.getUsuarioModificacion().isBlank()) {
 
             log.info("[updateUsuario] Error - UsuarioModificacion es nulo o vacío");
-            throw new ApiException(String.valueOf(HttpStatus.BAD_REQUEST.value()), HttpStatus.BAD_REQUEST, HttpStatus.BAD_REQUEST.getReasonPhrase());
+            throw new ApiException(String.valueOf(HttpStatus.BAD_REQUEST.value()), HttpStatus.BAD_REQUEST, "El campo usuarioModificacion es obligatorio");
 
         }
 
@@ -136,7 +137,6 @@ public class ObjectServiceImpl implements ObjectService {
         UsuarioEntity updated = usuarioRepository.save(entity);
 
         log.info("[updateUsuario] Usuario actualizado exitosamente con ID: {}", updated.getUsuarioId());
-        log.info("\s\s\s");
         return String.valueOf(updated.getUsuarioId());
 
     }
@@ -150,6 +150,7 @@ public class ObjectServiceImpl implements ObjectService {
     @Override
     public ResponseEntity<ResponseServiceDto> consultUsuario(RequestConsultUsuarioDto request) {
 
+        log.info("# ======================================================");
         log.info("[consultUsuario] Inicio - Consulta de usuarios");
 
         // Configuración de paginación
@@ -199,7 +200,6 @@ public class ObjectServiceImpl implements ObjectService {
         ResponseListaUsuarioDto result = new ResponseListaUsuarioDto(pageDto, usuarios);
 
         log.info("[consultUsuario] Respuesta construida exitosamente");
-        log.info("\s\s\s");
         return ResponseEntity.status(HttpStatus.OK.value()).body(responseUtils.construirRespuesta(HttpStatus.OK.value(), HttpStatus.OK.getReasonPhrase(), result));
 
     }
