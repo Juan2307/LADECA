@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LADECA – Gestión de Usuarios</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- ── Header ──────────────────────────────────────────────────────── -->
+<header>
+  <div>
+    <h1>LADECA · Gestión de Usuarios</h1>
+    <span>API REST · Spring Boot 3.4.4</span>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ── Tabs ──────────────────────────────────────────────────────── -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('consultar', this)">Consultar Usuarios</button>
+    <button class="tab-btn"        onclick="switchTab('crear', this)">Crear Usuario</button>
+    <button class="tab-btn"        onclick="switchTab('actualizar', this)">Actualizar Usuario</button>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       TAB: CONSULTAR
+  ════════════════════════════════════════════════════════════════ -->
+  <div id="tab-consultar" class="tab-content active">
+
+    <div class="card">
+      <h2>Buscar Usuarios</h2>
+      <div class="filter-row">
+        <div class="field">
+          <label>Usuario ID</label>
+          <input id="f-usuarioId" placeholder="Ej. USR001" />
+        </div>
+        <div class="field">
+          <label>Cédula</label>
+          <input id="f-cedula" type="number" placeholder="Ej. 12345678" />
+        </div>
+        <div class="field">
+          <label>Estado</label>
+          <select id="f-estado">
+            <option value="">— Todos —</option>
+            <option value="ACTIVO">ACTIVO</option>
+            <option value="INACTIVO">INACTIVO</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Registros/página</label>
+          <select id="f-size">
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+            <option value="20">20</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" onclick="Consultar.buscar(1)">Buscar</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID Usuario</th>
+              <th>Nombre</th>
+              <th>Apellido</th>
+              <th>Cédula</th>
+              <th>Activo</th>
+              <th>Estado</th>
+              <th>Creado por</th>
+              <th>Fecha Creación</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-usuarios">
+            <tr><td colspan="8">
+              <div class="empty">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+                </svg>
+                <p>Realiza una búsqueda para ver resultados</p>
+              </div>
+            </td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination" id="pagination-consultar"></div>
+    </div>
+
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       TAB: CREAR
+  ════════════════════════════════════════════════════════════════ -->
+  <div id="tab-crear" class="tab-content">
+    <div class="card">
+      <h2>Registrar Nuevo Usuario</h2>
+      <div class="form-grid">
+        <div class="field">
+          <label class="required">Usuario ID</label>
+          <input id="c-usuarioId" placeholder="Ej. USR001" />
+        </div>
+        <div class="field">
+          <label class="required">Cédula</label>
+          <input id="c-cedula" type="number" placeholder="Ej. 12345678" />
+        </div>
+        <div class="field">
+          <label class="required">Nombre</label>
+          <input id="c-nombre" placeholder="Ej. Carlos" />
+        </div>
+        <div class="field">
+          <label class="required">Apellido</label>
+          <input id="c-apellido" placeholder="Ej. Gómez" />
+        </div>
+        <div class="field">
+          <label class="required">Activo</label>
+          <select id="c-activo">
+            <option value="S">Sí (S)</option>
+            <option value="N">No (N)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="required">Estado Registro</label>
+          <select id="c-estadoRegistro">
+            <option value="ACTIVO">ACTIVO</option>
+            <option value="INACTIVO">INACTIVO</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="required">Usuario Creación</label>
+          <input id="c-usuarioCreacion" placeholder="Ej. admin" />
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-success" id="btn-crear" onclick="Crear.crear()">Crear Usuario</button>
+        <button class="btn btn-primary" onclick="Crear.limpiar()">Limpiar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       TAB: ACTUALIZAR
+  ════════════════════════════════════════════════════════════════ -->
+  <div id="tab-actualizar" class="tab-content">
+    <div class="card">
+      <h2>Actualizar Usuario Existente</h2>
+      <div class="form-grid">
+        <div class="field">
+          <label class="required">Usuario ID</label>
+          <input id="u-usuarioId" placeholder="Ej. USR001" />
+        </div>
+        <div class="field">
+          <label class="required">Cédula</label>
+          <input id="u-cedula" type="number" placeholder="Ej. 12345678" />
+        </div>
+        <div class="field">
+          <label class="required">Nombre</label>
+          <input id="u-nombre" placeholder="Ej. Carlos" />
+        </div>
+        <div class="field">
+          <label class="required">Apellido</label>
+          <input id="u-apellido" placeholder="Ej. Gómez" />
+        </div>
+        <div class="field">
+          <label class="required">Activo</label>
+          <select id="u-activo">
+            <option value="S">Sí (S)</option>
+            <option value="N">No (N)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="required">Estado Registro</label>
+          <select id="u-estadoRegistro">
+            <option value="ACTIVO">ACTIVO</option>
+            <option value="INACTIVO">INACTIVO</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="required">Usuario Modificación</label>
+          <input id="u-usuarioModificacion" placeholder="Ej. admin" />
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-warning" id="btn-actualizar" onclick="Actualizar.actualizar()">Actualizar Usuario</button>
+        <button class="btn btn-primary" onclick="Actualizar.limpiar()">Limpiar</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ── Toast ─────────────────────────────────────────────────────────── -->
+<div id="toast"></div>
+
+<!-- ── Consola API ───────────────────────────────────────────────────── -->
+<div id="api-console" class="collapsed">
+
+  <button id="console-header" onclick="ApiConsole.toggleConsole()">
+    <span class="console-dot dot-red"></span>
+    <span class="console-dot dot-yellow"></span>
+    <span class="console-dot dot-green"></span>
+    <span id="console-title">API Console &nbsp;·&nbsp; LADECA</span>
+    <span id="console-count" class="console-btn">0</span>
+    <div id="console-actions" onclick="event.stopPropagation()">
+      <button class="console-btn" onclick="ApiConsole.clear()">Limpiar</button>
+    </div>
+    <span id="console-toggle">▲</span>
+  </div>
+
+  <div id="console-body"></div>
+</div>
+
+<!-- ── Scripts (orden importa: config → ui → console → módulos → main) ── -->
+<script src="js/config.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/console.js"></script>
+<script src="js/consultar.js"></script>
+<script src="js/crear.js"></script>
+<script src="js/actualizar.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>
