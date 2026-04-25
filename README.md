@@ -162,28 +162,78 @@ Si ves `Login failed for user 'ladeca_user'`, verifica que:
 - ☕ **Java 21+** instalado
 - 📦 **Apache Maven 3.9+** instalado
 - 🗄️ **SQL Server** corriendo en `localhost:1433` con TCP/IP habilitado
-- 📋 Tabla `SEG_USUARIO` creada en la base de datos `master`
+- 📋 Tabla `SEG_USUARIO` creada en la base de datos `master` (ver sección Base de Datos)
+- 🐍 **Python 3** instalado (para el servidor del frontend)
 
-### Pasos
+---
+
+### ▶️ 1 · Iniciar la API (Spring Boot)
+
+Abre una terminal en la carpeta raíz del proyecto:
 
 ```bash
-# 1. Ir al directorio del proyecto
-cd LADECA
-
-# 2. Compilar
-mvn clean package
-
-# 3. Ejecutar
+# Compilar y ejecutar
 mvn spring-boot:run
 ```
 
-La API quedará disponible en: `http://localhost:8081/service/seg/usuario`
+También puedes compilar primero y luego ejecutar el JAR:
+
+```bash
+mvn clean package
+java -jar target/ladeca-*.jar
+```
+
+La API quedará disponible en:
+
+```
+http://localhost:8081/service/seg/usuario
+```
+
+> Si el puerto `8081` está ocupado, cambia `server.port` en `application.properties`.
 
 ### 📖 Swagger UI
 
 ```
 http://localhost:8081/service/seg/usuario/swagger-ui.html
 ```
+
+---
+
+### ▶️ 2 · Iniciar el Frontend
+
+El frontend es un HTML estático que se sirve con Python. Abre una **segunda terminal** apuntando a la carpeta `public/`:
+
+**Windows (PowerShell o CMD):**
+
+```powershell
+cd LADECA\public
+python -m http.server 3000
+```
+
+**macOS / Linux:**
+
+```bash
+cd LADECA/public
+python3 -m http.server 3000
+```
+
+Abre el navegador en:
+
+```
+http://localhost:3000
+```
+
+> El frontend se comunica con la API en `http://localhost:8081`. Ambos servicios deben estar corriendo al mismo tiempo.
+
+---
+
+### Resumen de puertos
+
+| Servicio | URL | Comando |
+|---|---|---|
+| **API REST** | `http://localhost:8081/service/seg/usuario` | `mvn spring-boot:run` |
+| **Swagger UI** | `http://localhost:8081/service/seg/usuario/swagger-ui.html` | (incluido con la API) |
+| **Frontend** | `http://localhost:3000` | `python -m http.server 3000` (en `public/`) |
 
 ---
 
