@@ -117,7 +117,7 @@ public class HeaderValidation {
 
             String value = headers.getFirst(header);
 
-            if (value == null || !value.matches(REGEX_NUMERIC)) {
+            if (value != null && !value.matches(REGEX_NUMERIC)) {
 
                 log.info("Header debe ser numérico: {}", header);
 

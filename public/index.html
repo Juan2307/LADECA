@@ -23,6 +23,7 @@
     <button class="tab-btn active" onclick="switchTab('consultar', this)">Consultar Usuarios</button>
     <button class="tab-btn"        onclick="switchTab('crear', this)">Crear Usuario</button>
     <button class="tab-btn"        onclick="switchTab('actualizar', this)">Actualizar Usuario</button>
+    <button class="tab-btn"        onclick="switchTab('arquitectura', this)">Arquitectura</button>
   </div>
 
   <!-- ════════════════════════════════════════════════════════════════
@@ -191,6 +192,429 @@
     </div>
   </div>
 
+
+  <!-- ════════════════════════════════════════════════════════════════
+       TAB: ARQUITECTURA
+  ════════════════════════════════════════════════════════════════ -->
+  <div id="tab-arquitectura" class="tab-content">
+    <div class="flipbook-wrap">
+
+      <div class="flipbook" id="flipbook">
+
+        <!-- ── Página 1: Portada del grupo ──────────────────────── -->
+        <div class="fpage active" data-page="1">
+          <div class="fp-header fp-cover" style="padding:2.2rem 2.5rem 1.8rem;">
+            <div class="fp-tag">PRIMER BLOQUE · TEÓRICO-PRÁCTICO · VIRTUAL &nbsp;·&nbsp; [GRUPO B01] Subgrupo 20</div>
+            <div class="fp-title">Arquitectura de Software</div>
+            <div class="fp-sub">Análisis de Metodologías Arquitecturales · Proyecto LADECA API REST</div>
+          </div>
+          <div class="fp-body" style="gap:1.2rem;">
+            <div class="fp-cols">
+              <div style="display:flex;flex-direction:column;gap:.9rem;">
+                <div>
+                  <div class="fp-col-title">Asignatura</div>
+                  <div style="background:var(--bg);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:8px;padding:1rem 1.2rem;">
+                    <div style="font-size:.75rem;color:var(--muted);margin-bottom:.3rem;letter-spacing:.3px;">PRIMER BLOQUE · TEÓRICO-PRÁCTICO · VIRTUAL</div>
+                    <div style="font-size:1.05rem;font-weight:700;color:var(--primary);">ARQUITECTURA DE SOFTWARE</div>
+                    <div style="font-size:.85rem;color:var(--accent);margin-top:.4rem;font-weight:600;">[GRUPO B01] &nbsp;·&nbsp; Subgrupo 20</div>
+                  </div>
+                </div>
+                <div>
+                  <div class="fp-col-title">Docente</div>
+                  <div style="display:flex;align-items:center;gap:.8rem;padding:.6rem;background:var(--bg);border:1px solid var(--border);border-radius:8px;">
+                    <div style="width:42px;height:42px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.9rem;flex-shrink:0;">MN</div>
+                    <div>
+                      <div style="font-weight:700;color:var(--text);font-size:.95rem;">Martínez Natalia</div>
+                      <div style="font-size:.75rem;color:var(--muted);">Docente titular</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div class="fp-col-title">Integrantes del grupo</div>
+                <div style="display:flex;flex-direction:column;gap:.55rem;">
+                  <div style="display:flex;align-items:center;gap:.75rem;padding:.55rem .8rem;background:var(--bg);border:1px solid var(--border);border-radius:8px;">
+                    <div style="width:36px;height:36px;border-radius:50%;background:#2E74B5;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.78rem;flex-shrink:0;">CJ</div>
+                    <span style="font-size:.85rem;font-weight:600;color:var(--text);">Cristofer Ramon Jaimez Lopez</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:.75rem;padding:.55rem .8rem;background:var(--bg);border:1px solid var(--border);border-radius:8px;">
+                    <div style="width:36px;height:36px;border-radius:50%;background:#15803d;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.78rem;flex-shrink:0;">JL</div>
+                    <span style="font-size:.85rem;font-weight:600;color:var(--text);">Juan Andres Leandro Rodriguez</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:.75rem;padding:.55rem .8rem;background:var(--bg);border:1px solid var(--border);border-radius:8px;">
+                    <div style="width:36px;height:36px;border-radius:50%;background:#6d28d9;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.78rem;flex-shrink:0;">JM</div>
+                    <span style="font-size:.85rem;font-weight:600;color:var(--text);">Jader Manuel Monterrosa Hernandez</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:.75rem;padding:.55rem .8rem;background:var(--bg);border:1px solid var(--border);border-radius:8px;">
+                    <div style="width:36px;height:36px;border-radius:50%;background:#0f766e;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.78rem;flex-shrink:0;">DR</div>
+                    <span style="font-size:.85rem;font-weight:600;color:var(--text);">Denisse Dayanna Rincon Cabarique</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:.75rem;padding:.55rem .8rem;background:var(--bg);border:1px solid var(--border);border-radius:8px;">
+                    <div style="width:36px;height:36px;border-radius:50%;background:#b45309;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.78rem;flex-shrink:0;">SV</div>
+                    <span style="font-size:.85rem;font-weight:600;color:var(--text);">Santiago Valencia Marin</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;gap:.6rem;flex-wrap:wrap;padding-top:.3rem;border-top:1px solid var(--border);">
+              <span class="fp-badge" style="background:#dbeafe;color:#1d4ed8">ACDM</span>
+              <span class="fp-badge" style="background:#ccfbf1;color:#0f766e">QAWM</span>
+              <span class="fp-badge" style="background:#ede9fe;color:#6d28d9">Modelo 4+1</span>
+              <span class="fp-badge" style="background:#fef9c3;color:#854d0e">FURPS+</span>
+              <span style="margin-left:auto;font-size:.78rem;color:var(--muted);align-self:center;">2026</span>
+            </div>
+          </div>
+          <span class="fp-page-num">1 / 11</span>
+        </div>
+
+        <!-- ── Página 2: Portada del trabajo ─────────────────────── -->
+        <div class="fpage" data-page="2">
+          <div class="fp-header fp-cover">
+            <div class="fp-tag">Entrega Final · Seguridad Informática</div>
+            <div class="fp-title">Arquitectura de Software</div>
+            <div class="fp-sub">Metodologías y su aplicación en LADECA API REST</div>
+          </div>
+          <div class="fp-cover-body">
+            <div>
+              <p style="color:var(--muted);font-size:.9rem;margin-bottom:1rem;">Este documento presenta el análisis de las cuatro principales metodologías de arquitectura de software estudiadas, su comparación y la justificación de la metodología adoptada en el proyecto LADECA.</p>
+              <div class="fp-cover-chips">
+                <span class="fp-badge" style="background:#dbeafe;color:#1d4ed8">ACDM</span>
+                <span class="fp-badge" style="background:#ccfbf1;color:#0f766e">QAWM</span>
+                <span class="fp-badge" style="background:#ede9fe;color:#6d28d9">Modelo 4+1</span>
+                <span class="fp-badge" style="background:#fef9c3;color:#854d0e">FURPS+</span>
+              </div>
+            </div>
+            <div class="fp-cover-foot">
+              <span>LADECA · Spring Boot 3.4.4 · SQL Server</span>
+              <span>2026</span>
+            </div>
+          </div>
+          <span class="fp-page-num">2 / 11</span>
+        </div>
+
+        <!-- ── Página 3: ¿Por qué importa la metodología? ────────── -->
+        <div class="fpage" data-page="3">
+          <div class="fp-header fp-dark">
+            <div class="fp-tag">Contexto</div>
+            <div class="fp-title">¿Por qué una metodología?</div>
+            <div class="fp-sub">ISO/IEC/IEEE 42010:2011 — calidad desde el diseño</div>
+          </div>
+          <div class="fp-body">
+            <p style="color:var(--text);font-size:.95rem;line-height:1.72;margin-bottom:.2rem;">Según la norma <strong>ISO/IEC/IEEE 42010:2011</strong>, la arquitectura de software se evalúa en tres dimensiones: la <strong>pertinencia</strong> de las decisiones, la <strong>calidad del proceso</strong> seguido y la <strong>calidad de los artefactos</strong> producidos. Una metodología provee el marco sistemático para cubrir las tres de forma verificable.</p>
+            <div class="meto-grid">
+              <div class="meto-card mc-blue">
+                <span class="meto-chip chip-blue">Proceso</span>
+                <h3>ACDM</h3>
+                <p>Iterativo e incremental. Identifica drivers de arquitectura desde el inicio.</p>
+              </div>
+              <div class="meto-card mc-teal">
+                <span class="meto-chip chip-teal">Taller</span>
+                <h3>QAWM</h3>
+                <p>Workshop de un día para capturar atributos de calidad con stakeholders.</p>
+              </div>
+              <div class="meto-card mc-violet">
+                <span class="meto-chip chip-violet">Modelo</span>
+                <h3>Modelo 4+1</h3>
+                <p>Organiza las vistas UML del sistema en 5 perspectivas complementarias.</p>
+              </div>
+              <div class="meto-card mc-green">
+                <span class="meto-chip chip-gold">Calidad</span>
+                <h3>FURPS+</h3>
+                <p>Define 9 factores de calidad incluyendo seguridad, rendimiento y soporte.</p>
+              </div>
+            </div>
+          </div>
+          <span class="fp-page-num">3 / 11</span>
+        </div>
+
+        <!-- ── Página 4: ACDM ────────────────────────────────────── -->
+        <div class="fpage" data-page="4">
+          <div class="fp-header fp-blue">
+            <div class="fp-tag">Metodología 1</div>
+            <div class="fp-title">ACDM</div>
+            <div class="fp-sub">Architecture-Centric Design Method · Lattanze (2010) · Carnegie Mellon</div>
+          </div>
+          <div class="fp-body">
+            <p style="color:var(--text);font-size:.95rem;line-height:1.7;margin-bottom:.2rem;"><strong>ACDM</strong> es un método iterativo e incremental de Carnegie Mellon que organiza el diseño de arquitectura en torno a los <em>drivers</em> — los requisitos que más influyen en la estructura del sistema. Gestiona la incertidumbre inicial con ciclos de refinamiento controlados.</p>
+            <div class="fp-cols">
+              <div>
+                <div class="fp-col-title">8 Etapas del proceso</div>
+                <ul class="fp-list">
+                  <li>Descubrir drivers de arquitectura</li>
+                  <li>Establecer alcance del proyecto</li>
+                  <li>Crear y refinar la arquitectura</li>
+                  <li>Revisar la arquitectura</li>
+                  <li>Decisión: ¿producción o refinamiento?</li>
+                  <li>Experimentación técnica</li>
+                  <li>Planear la producción</li>
+                  <li>Producción final</li>
+                </ul>
+              </div>
+              <div>
+                <div class="fp-col-title">Roles definidos</div>
+                <ul class="fp-list">
+                  <li>Ingeniero Gerente</li>
+                  <li>Arquitecto Jefe</li>
+                  <li>Científico Jefe</li>
+                  <li>Ingeniero de Requisitos</li>
+                  <li>Ingeniero de Calidad</li>
+                  <li>Ingeniero de Soporte</li>
+                  <li>Ingeniero de Producción</li>
+                </ul>
+              </div>
+            </div>
+            <div class="fp-highlight">
+              <h3>Fortaleza clave</h3>
+              <p>Las etapas 1–6 viven en un <em>"período de incertidumbre"</em> gestionado con iteraciones: el equipo puede volver a refinar la arquitectura antes de comprometerse con la producción, reduciendo el riesgo de decisiones costosas.</p>
+            </div>
+          </div>
+          <span class="fp-page-num">4 / 11</span>
+        </div>
+
+        <!-- ── Página 5: QAWM ────────────────────────────────────── -->
+        <div class="fpage" data-page="5">
+          <div class="fp-header fp-teal">
+            <div class="fp-tag">Metodología 2</div>
+            <div class="fp-title">QAWM</div>
+            <div class="fp-sub">Quality Attribute Workshops Method · Barbacci et al. (2003) · SEI</div>
+          </div>
+          <div class="fp-body">
+            <p style="color:var(--text);font-size:.95rem;line-height:1.7;margin-bottom:.2rem;"><strong>QAWM</strong> es un taller facilitado de un solo día que reúne a 5–7 <em>stakeholders</em> para capturar y priorizar los atributos de calidad del sistema <em>antes</em> de diseñar la arquitectura. Su resultado son fichas de escenario refinadas que actúan como entrada para cualquier metodología.</p>
+            <div class="fp-cols">
+              <div>
+                <div class="fp-col-title">8 Pasos del taller</div>
+                <ul class="fp-list">
+                  <li>Presentación del QAW</li>
+                  <li>Presentación de negocio / misión</li>
+                  <li>Presentación del plan arquitectónico</li>
+                  <li>Identificación de drivers arquitectónicos</li>
+                  <li>Puesta en común de ideas</li>
+                  <li>Consolidación de escenarios</li>
+                  <li>Priorización de escenarios</li>
+                  <li>Refinamiento del escenario</li>
+                </ul>
+              </div>
+              <div>
+                <div class="fp-col-title">Características</div>
+                <ul class="fp-list">
+                  <li>Taller de 1 día con 5–7 stakeholders</li>
+                  <li>2 facilitadores: Lead QAW + Escritor QAW</li>
+                  <li>Votación de escenarios (≥30% del total)</li>
+                  <li>Produce fichas de escenario refinadas</li>
+                  <li>Aplica en la <strong>fase 1</strong> de cualquier metodología</li>
+                </ul>
+              </div>
+            </div>
+            <div class="fp-highlight" style="background:linear-gradient(135deg,#f0fdfa,#ccfbf1);border-color:#5eead4;">
+              <h3 style="color:#0f766e;">Objetivo principal</h3>
+              <p style="color:#064e3b;font-size:.93rem;">Identificar y priorizar de manera temprana y ordenada los atributos de calidad (rendimiento, seguridad, disponibilidad, etc.) que guiarán todas las decisiones arquitecturales posteriores.</p>
+            </div>
+          </div>
+          <span class="fp-page-num">5 / 11</span>
+        </div>
+
+        <!-- ── Página 6: Modelo 4+1 ──────────────────────────────── -->
+        <div class="fpage" data-page="6">
+          <div class="fp-header fp-violet">
+            <div class="fp-tag">Metodología 3</div>
+            <div class="fp-title">Modelo 4+1</div>
+            <div class="fp-sub">Philippe Kruchten (1995) · University of British Columbia</div>
+          </div>
+          <div class="fp-body">
+            <p style="color:var(--text);font-size:.95rem;line-height:1.7;margin-bottom:.2rem;"><strong>El Modelo 4+1</strong> de Kruchten (1995) organiza la documentación de arquitectura en <strong>cuatro vistas UML</strong> complementarias, más una quinta vista de <em>escenarios</em> que las conecta todas. No es un proceso de desarrollo sino un lenguaje de descripción arquitectónica.</p>
+            <div class="meto-grid">
+              <div class="meto-card mc-violet">
+                <span class="meto-chip chip-violet">Vista Lógica</span>
+                <p>Modelo de objetos del diseño orientado a objetos. Clases y sus relaciones.</p>
+              </div>
+              <div class="meto-card mc-violet">
+                <span class="meto-chip chip-violet">Vista de Proceso</span>
+                <p>Captura aspectos de concurrencia y sincronización del sistema en ejecución.</p>
+              </div>
+              <div class="meto-card mc-violet">
+                <span class="meto-chip chip-violet">Vista Física</span>
+                <p>Asignación del software al hardware. Aspecto distribuido de la arquitectura.</p>
+              </div>
+              <div class="meto-card mc-violet">
+                <span class="meto-chip chip-violet">Vista de Desarrollo</span>
+                <p>Organización estática del software en el entorno de desarrollo.</p>
+              </div>
+            </div>
+            <div class="fp-highlight" style="background:linear-gradient(135deg,#faf5ff,#ede9fe);border-color:#c4b5fd;">
+              <h3 style="color:#6d28d9;">+ Escenarios (la vista +1)</h3>
+              <p style="color:#4c1d95;">Los escenarios son casos de uso concretos que validan que las cuatro vistas son coherentes entre sí. Actúan como <strong>hilo conductor</strong>: si un escenario no puede ser explicado con las cuatro vistas, falta información arquitectural.</p>
+            </div>
+          </div>
+          <span class="fp-page-num">6 / 11</span>
+        </div>
+
+        <!-- ── Página 7: FURPS+ ──────────────────────────────────── -->
+        <div class="fpage" data-page="7">
+          <div class="fp-header fp-gold">
+            <div class="fp-tag">Metodología 4</div>
+            <div class="fp-title">FURPS+</div>
+            <div class="fp-sub">Craig (1999) — 9 factores de calidad de software</div>
+          </div>
+          <div class="fp-body">
+            <p style="color:var(--text);font-size:.95rem;line-height:1.7;margin-bottom:.4rem;"><strong>FURPS+</strong> (Grady, Hewlett-Packard 1992) clasifica los requisitos de software en 5 categorías principales. El <strong>"+"</strong> añade restricciones de diseño que condicionan el sistema sin ser requisitos funcionales ni de calidad.</p>
+            <table class="fp-table">
+              <thead><tr><th>ID</th><th>Tipo</th><th>Factor</th><th>Descripción</th></tr></thead>
+              <tbody>
+                <tr><td><strong style="color:#1d4ed8">F</strong></td><td>RF</td><td><strong>Funcionalidad</strong></td><td>Características del sistema, <strong>seguridad y control de acceso</strong></td></tr>
+                <tr><td><strong style="color:#0f766e">U</strong></td><td>NRF</td><td><strong>Usabilidad</strong></td><td>Facilidad de uso, documentación, consistencia de respuestas</td></tr>
+                <tr><td><strong style="color:#6d28d9">R</strong></td><td>NRF</td><td><strong>Confiabilidad</strong></td><td>Tasa de fallos, recuperabilidad, precisión de resultados</td></tr>
+                <tr><td><strong style="color:#b45309">P</strong></td><td>NRF</td><td><strong>Desempeño</strong></td><td>Velocidad de respuesta, eficiencia, uso de recursos</td></tr>
+                <tr><td><strong style="color:#166534">S</strong></td><td>NRF</td><td><strong>Soporte</strong></td><td>Mantenibilidad, portabilidad, compatibilidad</td></tr>
+                <tr style="background:#f8fafc"><td><strong>+</strong></td><td>Restricción</td><td>Implementación</td><td>Lenguaje, plataforma, herramientas requeridas</td></tr>
+                <tr style="background:#f8fafc"><td><strong>+</strong></td><td>Restricción</td><td>Interfaz</td><td>Restricciones de integración con sistemas externos</td></tr>
+                <tr style="background:#f8fafc"><td><strong>+</strong></td><td>Restricción</td><td>Legales</td><td>Licencias, normativas, derechos de autor</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <span class="fp-page-num">7 / 11</span>
+        </div>
+
+        <!-- ── Página 8: Comparación ─────────────────────────────── -->
+        <div class="fpage" data-page="8">
+          <div class="fp-header fp-dark">
+            <div class="fp-tag">Análisis</div>
+            <div class="fp-title">Comparación de metodologías</div>
+            <div class="fp-sub">¿Cuál se adapta mejor a un proyecto de seguridad?</div>
+          </div>
+          <div class="fp-body">
+            <p style="color:var(--text);font-size:.95rem;line-height:1.7;margin-bottom:.4rem;">Se evaluaron seis criterios clave para determinar qué metodología se adapta mejor a <strong>LADECA</strong>, una API REST de seguridad con restricciones de implementación definidas.</p>
+            <table class="fp-table">
+              <thead><tr><th>Criterio</th><th>ACDM</th><th>QAWM</th><th>4+1</th><th>FURPS+</th></tr></thead>
+              <tbody>
+                <tr><td>Proceso completo</td><td class="yes">✔</td><td class="no">Parcial</td><td class="no">—</td><td class="no">—</td></tr>
+                <tr><td>Cubre seguridad</td><td class="no">Indirecta</td><td class="yes">✔</td><td class="no">—</td><td class="yes">✔ Explícita</td></tr>
+                <tr><td>Define roles</td><td class="yes">✔</td><td class="yes">✔</td><td class="no">—</td><td class="no">—</td></tr>
+                <tr><td>Aplica a APIs REST</td><td class="yes">✔</td><td class="yes">✔</td><td class="yes">✔</td><td class="yes">✔</td></tr>
+                <tr><td>Fácil de aplicar</td><td class="no">Complejo</td><td class="yes">✔</td><td class="yes">✔</td><td class="yes">✔ Muy directa</td></tr>
+                <tr><td>Atributos no funcionales</td><td class="no">Indirecta</td><td class="yes">✔</td><td class="no">—</td><td class="yes">✔ Central</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <span class="fp-page-num">8 / 11</span>
+        </div>
+
+        <!-- ── Página 9: Metodología elegida ────────────────────── -->
+        <div class="fpage" data-page="9">
+          <div class="fp-header fp-green">
+            <div class="fp-tag">Decisión Arquitectural</div>
+            <div class="fp-title">Metodología Elegida: FURPS+</div>
+            <div class="fp-sub">Con elementos de QAWM para la captura de atributos de calidad</div>
+          </div>
+          <div class="fp-body">
+            <div class="fp-highlight">
+              <h3>¿Por qué FURPS+ para LADECA?</h3>
+              <p>LADECA es una API REST de <strong>gestión de usuarios con enfoque en seguridad</strong>. FURPS+ es la única metodología que trata la seguridad como factor explícito de funcionalidad (F), mientras que los demás factores mapean directamente a las decisiones de diseño del proyecto.</p>
+            </div>
+            <div class="fp-cols">
+              <div>
+                <div class="fp-col-title">Mapeo al proyecto</div>
+                <ul class="fp-list">
+                  <li><strong>F</strong> — CRUD usuarios + validación de headers</li>
+                  <li><strong>U</strong> — API REST estándar, JSON uniforme</li>
+                  <li><strong>R</strong> — @RestControllerAdvice centralizado</li>
+                  <li><strong>P</strong> — HikariCP pool + paginación de resultados</li>
+                  <li><strong>S</strong> — Spring Boot 3.4.4 + Maven ecosystem</li>
+                </ul>
+              </div>
+              <div>
+                <div class="fp-col-title">Restricciones (+)</div>
+                <ul class="fp-list">
+                  <li>Java 22 + JPA/Hibernate</li>
+                  <li>SQL Server con auth segura</li>
+                  <li>CORS configurado globalmente</li>
+                  <li>OpenAPI / Swagger documentado</li>
+                  <li>Licencia: uso académico</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <span class="fp-page-num">9 / 11</span>
+        </div>
+
+        <!-- ── Página 10: Seguridad aplicada ─────────────────────── -->
+        <div class="fpage" data-page="10">
+          <div class="fp-header fp-red">
+            <div class="fp-tag">Factor F de FURPS+ · Seguridad</div>
+            <div class="fp-title">Seguridad en LADECA</div>
+            <div class="fp-sub">Controles implementados en la API REST</div>
+          </div>
+          <div class="fp-body">
+            <div class="meto-grid">
+              <div class="meto-card" style="border-color:#fca5a5;">
+                <span class="meto-chip" style="background:#fee2e2;color:#991b1b;">Headers</span>
+                <h3>Validación de cabeceras</h3>
+                <p>X-RqUID, X-Channel, X-CompanyId, X-IPAddr son obligatorios. Caracteres especiales rechazados (400).</p>
+              </div>
+              <div class="meto-card" style="border-color:#fca5a5;">
+                <span class="meto-chip" style="background:#fee2e2;color:#991b1b;">SQL</span>
+                <h3>Queries parametrizadas</h3>
+                <p>JPQL con @Param previene inyección SQL. Sin concatenación de strings en queries.</p>
+              </div>
+              <div class="meto-card" style="border-color:#fca5a5;">
+                <span class="meto-chip" style="background:#fee2e2;color:#991b1b;">CORS</span>
+                <h3>Control de origen</h3>
+                <p>WebMvcConfigurer global gestiona preflight OPTIONS y permite headers personalizados.</p>
+              </div>
+              <div class="meto-card" style="border-color:#fca5a5;">
+                <span class="meto-chip" style="background:#fee2e2;color:#991b1b;">Errores</span>
+                <h3>Manejo centralizado</h3>
+                <p>@RestControllerAdvice evita exponer stack traces. Respuestas estándar sin información interna.</p>
+              </div>
+            </div>
+          </div>
+          <span class="fp-page-num">10 / 11</span>
+        </div>
+
+        <!-- ── Página 11: Conclusión ─────────────────────────────── -->
+        <div class="fpage" data-page="11">
+          <div class="fp-header fp-cover">
+            <div class="fp-tag">Conclusión</div>
+            <div class="fp-title">LADECA aplica FURPS+</div>
+            <div class="fp-sub">Arquitectura orientada a calidad y seguridad desde el diseño</div>
+          </div>
+          <div class="fp-body">
+            <ul class="fp-list">
+              <li>FURPS+ es la metodología más adecuada para proyectos donde la seguridad es un requerimiento transversal y explícito.</li>
+              <li>La API LADECA implementa los 5 factores: funcionalidad segura, API usable, manejo de errores confiable, pool de conexiones eficiente y soporte en Spring Boot.</li>
+              <li>QAWM complementa identificando los atributos de calidad (headers, CORS, queries) antes de codificar.</li>
+              <li>El modelo 4+1 sirve para documentar las vistas del sistema: clases JPA, flujo de peticiones, despliegue y código fuente.</li>
+              <li>ACDM aplica como proceso iterativo general si el proyecto crece a múltiples módulos.</li>
+            </ul>
+            <div class="fp-highlight">
+              <h3>Resultado</h3>
+              <p>Una API REST construida sobre principios arquitecturales sólidos, con seguridad integrada desde el diseño y no como parche final — alineada con los estándares ISO/IEC/IEEE 42010:2011.</p>
+            </div>
+            <div class="fp-badge-row">
+              <span class="fp-badge" style="background:#dbeafe;color:#1d4ed8">Spring Boot 3.4.4</span>
+              <span class="fp-badge" style="background:#dcfce7;color:#15803d">SQL Server</span>
+              <span class="fp-badge" style="background:#fef9c3;color:#854d0e">FURPS+</span>
+              <span class="fp-badge" style="background:#ede9fe;color:#6d28d9">OpenAPI</span>
+              <span class="fp-badge" style="background:#fee2e2;color:#991b1b">Seguridad</span>
+            </div>
+          </div>
+          <span class="fp-page-num">11 / 11</span>
+        </div>
+
+      </div><!-- /flipbook -->
+
+      <!-- Navegación -->
+      <div class="flipbook-nav">
+        <button class="flip-btn" id="fp-prev" onclick="Flipbook.prev()" disabled>&#8592;</button>
+        <div style="display:flex;align-items:center;gap:1rem;">
+          <div class="fp-dots" id="fp-dots"></div>
+          <span class="fp-counter" id="fp-counter">1 / 11</span>
+        </div>
+        <button class="flip-btn" id="fp-next" onclick="Flipbook.next()">&#8594;</button>
+      </div>
+
+    </div><!-- /flipbook-wrap -->
+  </div>
+
 </div>
 
 <!-- ── Toast ─────────────────────────────────────────────────────────── -->
@@ -221,6 +645,7 @@
 <script src="js/consultar.js"></script>
 <script src="js/crear.js"></script>
 <script src="js/actualizar.js"></script>
+<script src="js/arquitectura.js"></script>
 <script src="js/main.js"></script>
 
 </body>

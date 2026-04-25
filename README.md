@@ -98,6 +98,63 @@ http://localhost:8081/service/seg/usuario
 
 ---
 
+## 🗝️ Configuración de credenciales SQL Server
+
+La API usa **autenticación SQL Server** (no Windows Authentication). Sigue estos pasos una sola vez antes de ejecutar el proyecto.
+
+### 1 · Habilitar autenticación mixta en SSMS
+
+> Si SQL Server ya tiene autenticación mixta activa, salta al paso 2.
+
+1. Abre **SQL Server Management Studio (SSMS)** y conéctate al servidor.
+2. Clic derecho sobre el servidor → **Properties** → pestaña **Security**.
+3. Selecciona **SQL Server and Windows Authentication mode**.
+4. Haz clic en **OK**.
+5. Reinicia el servicio SQL Server: clic derecho sobre el servidor → **Restart**.
+
+### 2 · Crear el login de base de datos
+
+Ejecuta este script en SSMS (conectado como `sa` o usuario con permisos de administrador):
+
+```sql
+-- Crear login de SQL Server
+CREATE LOGIN ladeca_user WITH PASSWORD = 'Ladeca2024!';
+
+-- Dar permisos sobre la base de datos master
+USE master;
+CREATE USER ladeca_user FOR LOGIN ladeca_user;
+ALTER ROLE db_owner ADD MEMBER ladeca_user;
+```
+
+### 3 · Cambiar las credenciales en el proyecto
+
+Edita el archivo `src/main/resources/application-dev.properties` y ajusta los valores:
+
+```properties
+spring.datasource.url=jdbc:sqlserver://localhost:1433;databaseName=master;trustServerCertificate=true
+spring.datasource.driver-class-name=com.microsoft.sqlserver.jdbc.SQLServerDriver
+spring.datasource.username=ladeca_user
+spring.datasource.password=Ladeca2024!
+```
+
+> Si usas un nombre de base de datos distinto a `master`, cambia `databaseName=master` por el nombre correcto.  
+> Si el login tiene otro nombre o contraseña, actualiza `username` y `password` en consecuencia.
+
+### Verificación rápida
+
+Si la conexión es exitosa, al arrancar la app verás en consola:
+
+```
+HikariPool-1 - Start completed.
+```
+
+Si ves `Login failed for user 'ladeca_user'`, verifica que:
+- SQL Server está en modo de autenticación mixta (paso 1).
+- El login existe y la contraseña es correcta (paso 2).
+- El puerto `1433` está habilitado en la configuración TCP/IP del SQL Server Configuration Manager.
+
+---
+
 ## 🚀 Cómo ejecutar
 
 ### Pre-requisitos
