@@ -155,7 +155,7 @@ public class ObjectServiceImpl implements ObjectService {
 
         // Configuración de paginación
         Pageable pageable = PageRequest.of(
-                request.getPage().getPage(),
+                request.getPage().getPage() - 1,
                 request.getPage().getSize()
         );
 
